@@ -14,7 +14,7 @@ Draw your shape, click `copy` and paste the shape into your code.
 
 The source-code fits on a 3x5 card.  
 
-<a href="https://bacionejs.github.io/bacionejs/viewsource.html?b=1&file=https://raw.githubusercontent.com/bacionejs/vectorbay/main/index.html" target="_blank"><img width="200" src="https://github.com/user-attachments/assets/df6cc436-8ed3-462a-b731-2d68615b7a8e" /></a>
+<a href="https://bacionejs.github.io/bacionejs/viewsource.html?file=https://raw.githubusercontent.com/bacionejs/vectorbay/main/index.html" target="_blank"><img width="200" src="https://github.com/user-attachments/assets/df6cc436-8ed3-462a-b731-2d68615b7a8e" /></a>
 
 
 ---
