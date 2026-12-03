@@ -4,7 +4,7 @@ let hist=[],sel={i:-1,t:-1},drag=0,moved=0,raf=0,t=0,Z=1,px=0,py=0,ptr=new Map()
 let tx=e=>(e.offsetX-W/2-px)/(S*Z),ty=e=>(e.offsetY-H/2-py)/(S*Z),save=()=>{hist.splice(hist.i+1);hist.push(JSON.stringify(A));hist.i++;};
 let toolbar=element("div",document.body,"toolbar"),C=element("canvas"),X=C.getContext("2d"),W,H,S,{round,max,min,hypot,sin}=Math;
 let img=element("input");img.type="file";img.accept="image/*";img.style.display="none";
-img.onchange=e=>{let f=e.target.files[0];if(!f)return;let im=new Image();im.onload=()=>{bgImg=im;draw();};im.src=URL.createObjectURL(f);};
+img.onchange=e=>{let f=e.target.files[0];if(!f)return;let im=new Image();im.onload=()=>{bgImg=im;O.unclutter=0;draw();};im.src=URL.createObjectURL(f);};
 C.onpointerdown=e=>{C.setPointerCapture(e.pointerId);ptr.set(e.pointerId,e);if(ptr.size<2){sel=getpoint(tx(e),ty(e));drag=sel.i>-1;moved=0;}draw();};
 C.onpointerup=C.onpointercancel=e=>{if(drag){drag=0;if(moved)save();moved=0;}ptr.delete(e.pointerId);d0=0;};
 C.onpointermove=e=>{
