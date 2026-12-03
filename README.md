@@ -22,7 +22,8 @@ The source-code fits on a 3x5 card.
 Example code:
 ```html
 <canvas id="C"></canvas> <script> 
-let X=C.getContext("2d"), t=0, p=[[0,-4],[1,-8,10,-5,0,4]]; //heart
+let X=C.getContext("2d"), t=0;
+let p=[[0,-4],[1,-8,10,-5,0,4]]; //heart
 C.width=C.height=400;
 
 (function draw() {
