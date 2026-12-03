@@ -42,7 +42,7 @@ function getpoint(x,y){let m=16/(S*Z),b={i:-1,t:-1},c=(x1,y1,i,t)=>{let d=hypot(
 function setpoint(x,y){let s=A[sel.i],i=sel.i?sel.t?sel.t*2-2:4:0;s[i]=x;s[i+1]=y;}
 function toggle(){keys.forEach(k=>k.e.style.background=O[k.f.name]?"gray":"")}
 function scale(){W=C.width=C.clientWidth;H=C.height=C.clientHeight;S=W/22;X.clearRect(0,0,W,H);X.translate(W/2+px,H/2+py);X.scale(S*Z,S*Z);}
-function draw(){toggle();scale();if(bgImg)X.drawImage(bgImg,-11,-11,22,22);if(!O.unclutter)grid();shape();if(!O.unclutter)points();}
+function draw(){toggle();scale();if(bgImg&&!O.unclutter)X.drawImage(bgImg,-11,-11,22,22);if(!O.unclutter)grid();shape();if(!O.unclutter)points();}
 function shape(){let p=new Path2D(),n;A.forEach((v,i)=>{n=v.map((x,j)=>O.animate && j&1 ? x+sin(t+v[j-1]*.2)*1 : x);p[i?"bezierCurveTo":"moveTo"](...n);});if(O.mirror){let q=new Path2D();q.addPath(p,new DOMMatrix([-1,0,0,1,0,0]));p.addPath(q);}fill(p)}
 function fill(p){ if(O.fill){X.fillStyle="black";X.fill(p);}; X.lineWidth=2/(S*Z);X.strokeStyle="blue";X.stroke(p);}
 function P(x,y,c,i,t){X.fillStyle=(sel.i==i&&sel.t==t)?"lime":c;X.beginPath();X.arc(x,y,6/(S*Z),0,7);X.fill();}
