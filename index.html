@@ -34,7 +34,7 @@ let keys=[
 {d:"M0 5 Q2.5 0 5 5 T10 5",                f:function animate(){O[this.f.name]^=1;if(O.animate&&!raf){let L=()=>{if(O.animate){t+=.15;draw();raf=requestAnimationFrame(L)}else{raf=0;t=0;draw()}};L();}}},
 ];
 keys.forEach(k=>{let e=element("div",toolbar,"keys");e.innerHTML=`<svg viewBox="-5 -5 20 20"><path d="${k.d}" fill=none stroke="currentColor"/></svg>`;e.onclick=()=>{k.f();draw();};e.ref=k;k.e=e;})
-O.mirror=+(M!="0");O.fill=1;O.snap=1;window.onresize=draw;setTimeout(draw,0);hist.i=-1;save();
+O.mirror=+(M!="0");O.fill=1;O.snap=1;O.unclutter=+(location.search.length>1);window.onresize=draw;setTimeout(draw,0);hist.i=-1;save();
 function decode(s){return JSON.parse(s);}
 function encode(){return"https://bacionejs.github.io/vectorbay?"+(!O.mirror?"m=0&":"")+"curves="+(A.length-1)+"&p="+JSON.stringify(A);}
 function grid(){ X.lineWidth=1/(S*Z); for(let i=-11;i<12;i++) X.strokeStyle=i?"#eee":"#ccc", X.beginPath(), X.moveTo(i,-11),X.lineTo(i,11), X.moveTo(-11,i),X.lineTo(11,i), X.stroke(); }
