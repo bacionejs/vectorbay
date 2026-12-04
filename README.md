@@ -21,26 +21,22 @@ The source-code fits on a 3x5 card.
 
 Example code:
 ```html
-<canvas id="C"></canvas> <script> 
-let X=C.getContext("2d"), t=0;
-let p=[[0,-4],[1,-8,10,-5,0,4]]; //heart
-C.width=C.height=400;
-
-(function draw() {
-    X.setTransform(1,0,0,1,0,0); X.clearRect(0,0,400,400); 
-    X.translate(200,200); X.scale(20,20);
-    let P=new Path2D(); t+=0.15;
-    
-    p.map((a,i) => {
-        let n = a; // Comment out for animation
-        // let n = a.map((x,j) => j&1 ? x+Math.sin(t+a[j-1]*.2)*1 : x); // Uncomment for animation
-        P[i?"bezierCurveTo":"moveTo"](...n);
-    });
-    
-    P.addPath(P,new DOMMatrix([-1,0,0,1,0,0])); // Delete line if non-mirrored
-    X.fill(P);
-    
-    // requestAnimationFrame(draw); // Uncomment to loop animation
+<canvas id="C" width="400" height="400"></canvas>
+<script>
+let X=C.getContext("2d"),t=0;
+let mirror=1,animate=0;
+let p=[[0,-4],[1,-8,10,-5,0,4]];// Heart
+(function draw(){
+  let P=new Path2D();
+  p.forEach((a,i)=>{
+    let n=animate?a.map((v,j)=>j&1?v+Math.sin(t+a[j-1]*.2):v):a;
+    P[i?"bezierCurveTo":"moveTo"](...n);
+  });
+  mirror&&P.addPath(P,new DOMMatrix([-1,0,0,1,0,0]));
+  X.reset();
+  X.setTransform(20,0,0,20,200,200);
+  X.fill(P);
+  animate&&(t+=.15,requestAnimationFrame(draw));
 })();
 </script>
 ```
