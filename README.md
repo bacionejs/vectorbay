@@ -19,7 +19,7 @@ The source-code fits on a 3x5 card.
 
 ---
 
-Example code (inefficient/concise):
+This example code is purposely inefficient for brevity:
 ```html
 <canvas id="C" width="400" height="400"></canvas>
 <script>
