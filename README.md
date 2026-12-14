@@ -1,4 +1,4 @@
-<img width="100%" alt="app examples, legend" src="https://github.com/user-attachments/assets/6abf4b67-dd16-44c5-9510-8f8e6826b280" />
+<img alt="app examples, legend" src="https://github.com/user-attachments/assets/6abf4b67-dd16-44c5-9510-8f8e6826b280" />
 
 ---
 
